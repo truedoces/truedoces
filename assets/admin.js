@@ -1,7 +1,8 @@
 import {
   canManage, categories, connected, currency, demo, listProducts, node, photoUrl,
   readSiteContent, saveSiteContent, signIn, signOut, sitePhotoUrl, storeProduct,
-  uploadPhoto, uploadSitePhoto,
+  uploadPhoto, uploadSitePhoto, adminAccess, requestFirstAccess, consumeAuthReturn,
+  beginFirstAccess, completeFirstAccess,
 } from "./store.js";
 
 const loginArea = document.querySelector("#login-area");
@@ -29,6 +30,12 @@ let currentContent = null;
 let previewSource = "";
 let busy = false;
 let imagePending = false;
+const firstArea = document.querySelector("#first-access-area");
+const firstForm = document.querySelector("#first-access-form");
+const firstMessage = document.querySelector("#first-access-message");
+const sendVerification = document.querySelector("#send-verification");
+const firstAccessButton = document.querySelector("#request-first-access");
+let firstEmail = "truedoces@gmail.com";
 
 for (const [id, label] of Object.entries(categories)) {
   const option = node("option", "", label);
@@ -98,6 +105,7 @@ async function renderList() {
 
 async function showPanel() {
   loginArea.hidden = true;
+  firstArea.hidden = true;
   panel.hidden = false;
   sitePanel.hidden = false;
   message(adminStatus);
@@ -187,6 +195,76 @@ function setSaving(value) {
   saveButton.textContent = value ? "Salvando…" : "Salvar produto";
 }
 
+async function showFirstAccess(tryProof = false) {
+  loginArea.hidden = true;
+  panel.hidden = true;
+  sitePanel.hidden = true;
+  firstArea.hidden = false;
+  firstForm.hidden = true;
+  sendVerification.hidden = false;
+  message(adminStatus);
+  message(firstMessage, "Envie um link ao seu e-mail para verificar o primeiro acesso.");
+  if (tryProof) {
+    try {
+      await beginFirstAccess();
+      firstForm.hidden = false;
+      sendVerification.hidden = true;
+      message(firstMessage, "E-mail verificado. Cadastre uma senha pessoal com pelo menos 12 caracteres.");
+    } catch (error) {
+      message(firstMessage, error.message || "Solicite um novo link de confirmação.", true);
+    }
+  }
+}
+async function sendFirstLink() {
+  sendVerification.disabled = true;
+  firstAccessButton.disabled = true;
+  try {
+    await requestFirstAccess(firstEmail);
+    message(firstMessage, "Se o e-mail estiver cadastrado, você receberá um link. Confira também a pasta de spam.");
+  } catch (error) {
+    message(firstMessage, error.message || "Não foi possível enviar o e-mail.", true);
+  } finally {
+    sendVerification.disabled = false;
+    firstAccessButton.disabled = false;
+  }
+}
+firstAccessButton.addEventListener("click", async () => {
+  const email = loginForm.elements.namedItem("email");
+  if (email.value && !email.reportValidity()) return;
+  firstEmail = email.value.trim() || "truedoces@gmail.com";
+  await showFirstAccess();
+});
+sendVerification.addEventListener("click", sendFirstLink);
+document.querySelector("#cancel-first-access").addEventListener("click", async () => {
+  try { await signOut(); } catch {}
+  firstArea.hidden = true;
+  firstForm.reset();
+  loginArea.hidden = false;
+  message(loginMessage);
+});
+firstForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const values = new FormData(firstForm);
+  const password = values.get("password");
+  if (password !== values.get("confirm") || password.length < 12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^a-zA-Z0-9]/.test(password)) {
+    message(firstMessage, "As senhas devem ser iguais, com 12 caracteres ou mais, maiúscula, minúscula, número e símbolo.", true);
+    return;
+  }
+  const button = firstForm.querySelector("button");
+  button.disabled = true;
+  try {
+    await completeFirstAccess(password);
+    firstForm.reset();
+    firstArea.hidden = true;
+    loginArea.hidden = false;
+    message(loginMessage, "Senha cadastrada. Entre novamente com sua nova senha.");
+  } catch (error) {
+    message(firstMessage, error.message || "Não foi possível concluir o primeiro acesso.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitted = new FormData(loginForm);
@@ -194,9 +272,11 @@ loginForm.addEventListener("submit", async (event) => {
   button.disabled = true;
   message(loginMessage, "Verificando acesso…");
   try {
-    await signIn(submitted.get("email").trim(), submitted.get("password"));
+    firstEmail = submitted.get("email").trim();
+    const access = await signIn(firstEmail, submitted.get("password"));
     loginForm.reset();
-    await showPanel();
+    if (access === "pending") await showFirstAccess();
+    else await showPanel();
   } catch (error) {
     const content = error.status === 400 ? "E-mail ou senha inválidos." : error.message;
     message(loginMessage, content, true);
@@ -332,12 +412,17 @@ if (demo) {
   message(adminStatus, "O catálogo administrativo será liberado após a conexão com o Supabase da True Doces.");
 } else {
   try {
-    if (await canManage()) await showPanel();
+    const returned = consumeAuthReturn();
+    const access = await adminAccess();
+    if (access === "active") await showPanel();
+    else if (access === "pending") await showFirstAccess(returned);
     else {
+      if (access === "relogin") await signOut();
       loginArea.hidden = false;
       message(adminStatus);
     }
-  } catch {
-    message(adminStatus, "Não foi possível verificar o acesso. Recarregue a página para tentar novamente.", true);
+  } catch (error) {
+    loginArea.hidden = false;
+    message(adminStatus, error.message || "Não foi possível verificar o acesso. Tente novamente.", true);
   }
 }
