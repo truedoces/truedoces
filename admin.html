@@ -29,7 +29,20 @@
         <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
         <button class="button button-dark">Acessar painel</button>
         <p id="login-message" class="admin-note" role="status" hidden></p>
+        <button type="button" id="request-first-access" class="button button-outline">Primeiro acesso / Esqueci a senha</button>
       </form>
+    </section>
+    <section class="admin-box login-box" id="first-access-area" hidden>
+      <h2>Primeiro acesso</h2>
+      <p>Confirme a titularidade do e-mail e cadastre uma nova senha para liberar a administração.</p>
+      <form id="first-access-form" hidden>
+        <label>Nova senha <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+        <label>Confirme a nova senha <input name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+        <button class="button button-dark">Salvar nova senha</button>
+      </form>
+      <button type="button" id="send-verification" class="button button-outline">Enviar link de confirmação</button>
+      <button type="button" id="cancel-first-access" class="button button-outline">Voltar ao login</button>
+      <p id="first-access-message" class="admin-note" role="status" hidden></p>
     </section>
     <section class="admin-box" id="catalog-admin" aria-labelledby="products-heading" hidden>
       <div class="admin-toolbar">
