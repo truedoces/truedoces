@@ -123,30 +123,65 @@ async function getToken() {
   return (await refreshTask).access_token;
 }
 
+export async function adminAccess() {
+  if (demo) return "active";
+  if (!connected || !session) return "none";
+  return call("/rest/v1/rpc/truedoces_admin_access", {
+    method: "POST", token: await getToken(), payload: {},
+  });
+}
+
 export async function signIn(email, password) {
   const next = await call("/auth/v1/token?grant_type=password", {
     method: "POST", payload: { email, password },
   });
   saveSession(next);
-  if (await canManage()) return;
+  const access = await adminAccess();
+  if (access === "active" || access === "pending") return access;
   await signOut();
   throw new Error("Esta conta não tem acesso à administração da True Doces.");
 }
 
 export async function canManage() {
-  if (demo) return true;
-  if (!connected || !session) return false;
-  try {
-    return await call("/rest/v1/rpc/truedoces_is_admin", {
-      method: "POST", token: await getToken(), payload: {},
-    }) === true;
-  } catch (error) {
-    if ([400, 401, 403].includes(error.status)) {
-      saveSession(null);
-      return false;
-    }
-    throw error;
+  return (await adminAccess()) === "active";
+}
+
+export async function requestFirstAccess(email) {
+  if (demo || !connected) throw new Error("Primeiro acesso indisponível neste ambiente.");
+  await call("/auth/v1/recover?redirect_to=" + encodeURIComponent("https://truedoces.com.br/admin.html"), {
+    method: "POST", payload: { email: email.trim() },
+  });
+}
+
+export function consumeAuthReturn() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const query = new URLSearchParams(location.search);
+  const type = hash.get("type");
+  const token = hash.get("access_token");
+  const refresh = hash.get("refresh_token");
+  const problem = hash.get("error_description") || query.get("error_description");
+  if (problem || token) history.replaceState(null, "", location.pathname);
+  if (problem) throw new Error("O link de acesso expirou ou é inválido. Solicite outro e-mail.");
+  if (token && refresh && ["recovery", "invite", "magiclink"].includes(type)) {
+    saveSession({ access_token: token, refresh_token: refresh, expires_in: Number(hash.get("expires_in")) || 3600 });
+    return true;
   }
+  return false;
+}
+
+export async function beginFirstAccess() {
+  await call("/rest/v1/rpc/truedoces_begin_first_access", {
+    method: "POST", token: await getToken(), payload: {},
+  });
+}
+
+export async function completeFirstAccess(password) {
+  if (typeof password !== "string" || password.length < 12 || password.length > 128) throw new Error("Use de 12 a 128 caracteres.");
+  const token = await getToken();
+  await call("/auth/v1/user", { method: "PUT", token, payload: { password } });
+  await call("/auth/v1/logout?scope=others", { method: "POST", token });
+  await call("/rest/v1/rpc/truedoces_complete_first_access", { method: "POST", token, payload: {} });
+  await signOut();
 }
 
 export async function signOut() {
