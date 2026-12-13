@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24100c">
+  <meta name="description" content="Conheça a confeitaria True Doces de Giovanna Barros e converse sobre a sua próxima encomenda.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="True Doces | Confeitaria de Giovanna Barros">
+  <meta property="og:description" content="Descubra os doces da True Doces e fale com a Giovanna sobre sua próxima encomenda.">
+  <title>True Doces | Confeitaria de Giovanna Barros</title>
+  <link rel="icon" href="./assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/storefront.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio" aria-label="True Doces, início">
+        <img src="./assets/logo.webp" width="53" height="53" alt="">
+        <span>True Doces<small>CONFEITARIA</small></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Menu principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#giovanna">Giovanna</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="bag-toggle" type="button" data-open-bag>Meu pedido <span class="bag-count" aria-label="0 itens">0</span></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner wrap">
+        <p class="eyebrow hero-eyebrow"><span></span> CONFEITARIA TRUE DOCES</p>
+        <h1 id="hero-title">Seu momento<br><em>mais doce.</em></h1>
+        <p class="hero-description">Um doce para presentear, celebrar ou guardar só para você.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#cardapio">Explorar cardápio</a>
+          <a class="hero-link" href="#contato">Fazer uma encomenda</a>
+        </div>
+      </div>
+      <span class="hero-caption">Imagem ilustrativa</span>
+    </section>
+    <section class="collection section" id="cardapio" aria-labelledby="collection-title">
+      <div class="wrap">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">CARDÁPIO</p>
+          <h2 id="collection-title">Escolha o seu <em>favorito.</em></h2>
+        </div>
+        <div class="categories" aria-label="Categorias" data-reveal>
+          <button class="category-card" type="button" data-category="bolos">
+            <img src="./assets/bolos.webp" width="490" height="293" alt="" loading="lazy">
+            <span class="category-label">Bolos</span><span class="category-action">Ver bolos</span>
+          </button>
+          <button class="category-card" type="button" data-category="copos">
+            <img src="./assets/copos.webp" width="489" height="317" alt="" loading="lazy">
+            <span class="category-label">Doces no copo</span><span class="category-action">Ver doces no copo</span>
+          </button>
+          <button class="category-card" type="button" data-category="brigadeiros">
+            <img src="./assets/brigadeiros.webp" width="280" height="204" alt="" loading="lazy">
+            <span class="category-label">Brigadeiros</span><span class="category-action">Ver brigadeiros</span>
+          </button>
+        </div>
+        <div class="catalog" id="produtos" tabindex="-1">
+          <div class="filter-row" aria-label="Filtros do cardápio" id="filters"></div>
+          <p class="catalog-status" id="catalog-status" role="status"></p>
+          <div class="product-grid" id="products"></div>
+          <a class="quiet-link" href="#contato" id="catalog-contact" hidden>Consulte o cardápio com a Giovanna</a>
+          <noscript><p>O cardápio interativo usa JavaScript. Você também pode falar com a Giovanna pelo Instagram na seção de contato.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section class="founder" id="giovanna" aria-labelledby="founder-title">
+      <div class="wrap founder-grid">
+        <figure class="portrait" data-reveal>
+          <img id="contact-photo" src="./assets/giovanna.webp" alt="Giovanna Barros, proprietária da True Doces" width="1216" height="1293" loading="lazy">
+        </figure>
+        <div class="founder-copy" id="contato" data-reveal>
+          <p class="eyebrow">QUEM FAZ A TRUE DOCES</p>
+          <h2 id="founder-title">Giovanna<br><em>Barros.</em></h2>
+          <p id="contact-description">Receber amigos, presentear alguém ou comemorar uma data? Conte à Giovanna o que você tem em mente e combine sabores, quantidades e disponibilidade para a sua encomenda.</p>
+          <div class="contact-actions">
+            <a class="button button-gold" data-contact href="https://www.instagram.com/truedoces_/" target="_blank" rel="noopener noreferrer">Falar com a Giovanna</a>
+            <a class="contact-handle" data-instagram-handle href="https://www.instagram.com/truedoces_/" target="_blank" rel="noopener noreferrer">@truedoces_</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio" aria-label="True Doces, início"><img src="./assets/logo.webp" width="48" height="48" alt=""><span>True Doces<small>CONFEITARIA</small></span></a>
+      <a href="#cardapio">Cardápio</a>
+      <a data-instagram href="https://www.instagram.com/truedoces_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="./admin.html">Área administrativa</a>
+    </div>
+  </footer>
+  <dialog class="sheet" id="bag" aria-labelledby="bag-title">
+    <div class="dialog-heading"><h2 id="bag-title">Meu pedido</h2><button type="button" class="icon-button close-button" data-close aria-label="Fechar pedido">×</button></div>
+    <div class="bag-lines" id="bag-lines"></div>
+    <div class="bag-summary" id="bag-summary" hidden>
+      <p><span>Subtotal</span><strong id="bag-total"></strong></p>
+      <span class="bag-note">Combine a disponibilidade e a entrega ou retirada com a True Doces.</span>
+      <a class="button button-gold" id="send-order" target="_blank" rel="noopener noreferrer">Conversar sobre o pedido</a>
+      <button class="quiet-link" type="button" id="copy-order">Copiar resumo do pedido</button>
+      <p class="feedback" id="bag-feedback" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
+    <div class="dialog-heading"><h2 id="product-title"></h2><button type="button" class="icon-button close-button" data-close aria-label="Fechar detalhes">×</button></div>
+    <div id="product-detail"></div>
+  </dialog>
+</body>
+</html>

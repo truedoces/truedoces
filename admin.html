@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#24100c">
+  <title>Administração | True Doces</title>
+  <link rel="icon" href="./assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/admin.css">
+  <script type="module" src="./assets/admin.js"></script>
+</head>
+<body>
+  <header class="header admin-header">
+    <div class="wrap">
+      <a class="brand" id="admin-brand" href="./"><img src="./assets/logo.webp" width="49" height="49" alt=""><span>True Doces<small>CONFEITARIA</small></span></a>
+      <a href="./" id="back-to-store">Voltar à vitrine</a>
+    </div>
+  </header>
+  <p class="demo-banner" id="demo-banner" hidden>Demonstração. As alterações ficam neste navegador e não aparecem no catálogo real.</p>
+  <main class="wrap admin-main">
+    <h1>Administração</h1>
+    <p class="admin-status" id="admin-status" role="status">Carregando…</p>
+    <section class="admin-box login-box" id="login-area" hidden>
+      <h2>Entrar</h2>
+      <form id="login-form">
+        <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+        <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark">Acessar painel</button>
+        <p id="login-message" class="admin-note" role="status" hidden></p>
+      </form>
+    </section>
+    <section class="admin-box" id="catalog-admin" aria-labelledby="products-heading" hidden>
+      <div class="admin-toolbar">
+        <h2 id="products-heading">Produtos</h2>
+        <div><button type="button" id="new-product" class="button button-dark">Novo produto</button>
+          <button type="button" id="sign-out" class="button button-outline">Sair</button></div>
+      </div>
+      <p id="admin-list-message" class="admin-note" role="status" hidden></p>
+      <div id="admin-products" class="admin-products"></div>
+    </section>
+    <section class="admin-box site-admin" id="site-admin" aria-labelledby="site-heading" hidden>
+      <h2 id="site-heading">Conteúdo do site</h2>
+      <p id="site-message" class="admin-note" role="status" hidden></p>
+      <form id="site-form" hidden>
+        <fieldset>
+          <legend>Página inicial</legend>
+          <div class="form-grid">
+            <label>Título da abertura <input name="hero_title" maxlength="45" required></label>
+            <label>Destaque do título <input name="hero_highlight" maxlength="45" required></label>
+            <label class="form-full">Texto da abertura <textarea name="hero_description" rows="2" maxlength="240" required></textarea></label>
+            <label>Título do cardápio <input name="catalog_title" maxlength="65" required></label>
+            <label>Destaque do cardápio <input name="catalog_highlight" maxlength="45" required></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Área de contato</legend>
+          <div class="form-grid">
+            <label>Primeira linha do título <input name="contact_title" maxlength="45" required></label>
+            <label>Segunda linha do título <input name="contact_highlight" maxlength="45" required></label>
+            <label class="form-full">Texto de contato <textarea name="contact_description" rows="3" maxlength="600" required></textarea></label>
+            <label>Texto do botão <input name="contact_button" maxlength="50" required></label>
+            <label>Usuário do Instagram <input name="instagram_handle" maxlength="31" placeholder="@truedoces_" required></label>
+            <label>WhatsApp com DDI e DDD <input name="whatsapp" type="tel" maxlength="30" placeholder="55 + DDD + número"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Fotos da vitrine</legend>
+          <div class="form-grid" id="site-photos"></div>
+        </fieldset>
+        <button class="button button-dark" type="submit">Salvar conteúdo</button>
+      </form>
+    </section>
+  </main>
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-heading">
+    <div class="dialog-heading">
+      <h2 id="edit-heading">Novo produto</h2>
+      <button class="icon-button close-button" type="button" id="close-editor" aria-label="Fechar editor">×</button>
+    </div>
+    <form id="product-form">
+      <div class="form-grid">
+        <label class="form-full">Nome <input name="name" maxlength="100" required></label>
+        <label>Categoria <select name="category" required></select></label>
+        <label>Preço em reais <input name="price" inputmode="decimal" placeholder="0,00" maxlength="11" required></label>
+        <label>Unidades por venda <input name="units" type="number" min="1" max="9999" step="1" required></label>
+        <label>Quantidade em estoque <input name="stock" type="number" min="0" max="99999" step="1" required></label>
+        <label>Peso por venda em gramas <input name="weight_g" type="number" min="1" max="1000000" step="1" required></label>
+        <label>Foto <input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <img id="edit-preview" class="edit-preview" alt="Prévia da foto do produto" hidden>
+        <label class="form-full">Características <textarea name="description" rows="3" maxlength="1500" required></textarea></label>
+        <label class="form-full">Informações sobre alérgenos <input name="allergens" maxlength="300"></label>
+      </div>
+      <div class="check-row">
+        <label><input name="made_to_order" type="checkbox"> Sob encomenda</label>
+        <label><input name="featured" type="checkbox"> Destaque no cardápio</label>
+        <label><input name="active" type="checkbox"> Exibir no cardápio</label>
+      </div>
+      <p id="edit-message" class="admin-note" role="status" hidden></p>
+      <button class="button button-dark" id="save-product">Salvar produto</button>
+    </form>
+  </dialog>
+</body>
+</html>
